@@ -1,6 +1,6 @@
 import { InventoryTable, type Item } from "./InventoryTable";
 
-async function getItems(): Promise<Item[] | null> {
+export async function getItems(): Promise<Item[] | null> {
   try {
     const res = await fetch(`${process.env.API_URL}/inventory`, {
       cache: "no-store",

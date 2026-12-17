@@ -3,6 +3,7 @@
 import { startTransition, useActionState, useState } from "react";
 import { Plus } from "lucide-react";
 import { addItem, type ItemState } from "@/app/actions/items";
+import { addOrder, type OrderState } from "@/app/actions/orders";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import {
@@ -19,7 +20,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const fields = [
+const inventoryFields = [
   { name: "name", label: "Name", placeholder: "Enter the name of the item." },
   { name: "type", label: "Type", placeholder: "Type of item." },
   {
@@ -40,6 +41,24 @@ const fields = [
   },
 ] as const;
 
+const orderFields = [
+  { name: "name", label: "Name", placeholder: "Enter the name of the item" },
+  {
+    name: "supplier",
+    label: "Supplier",
+    placeholder: "Enter the name of the supplier",
+  },
+  { name: "date", label: "Delivery Date", type: "date" },
+  {
+    name: "value",
+    label: "Total Value",
+    placeholder: "Enter the total value of the order",
+    type: "number",
+    min: "0.01",
+    step: "0.01",
+  },
+  { name: "status", label: "Order Status", placeholder: "Status of the order" },
+] as const;
 export function AddNewItem() {
   const [open, setOpen] = useState(false);
 
@@ -47,9 +66,7 @@ export function AddNewItem() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
-          <Button
-            className="cursor-pointer  hover:bg-chart-2 rounded-xl"
-          />
+          <Button className="cursor-pointer  hover:bg-chart-2 rounded-xl" />
         }>
         <Plus /> Add New Item
       </DialogTrigger>
@@ -87,7 +104,89 @@ function AddItemForm({ onSuccess }: { onSuccess: () => void }) {
         startTransition(() => formAction(formData));
       }}>
       <FieldGroup>
-        {fields.map(({ label, ...input }) => (
+        {inventoryFields.map(({ label, ...input }) => (
+          <Field key={input.name}>
+            <Label htmlFor={input.name}>{label}</Label>
+            <Input
+              id={input.name}
+              required
+              {...input}
+              className="focus-visible:ring-0 focus-visible:ring-offset-0"
+            />
+            {state.errors[input.name] && (
+              <p className="text-xs text-destructive">
+                {state.errors[input.name]}
+              </p>
+            )}
+          </Field>
+        ))}
+      </FieldGroup>
+
+      {state.errors.form && (
+        <p className="text-sm text-destructive">{state.errors.form}</p>
+      )}
+
+      <DialogFooter>
+        <DialogClose render={<Button type="button" variant="outline" />}>
+          Cancel
+        </DialogClose>
+        <Button type="submit" disabled={pending}>
+          {pending ? "Saving..." : "Save changes"}
+        </Button>
+      </DialogFooter>
+    </form>
+  );
+}
+
+export function AddNewOrder() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={
+          <Button className="cursor-pointer  hover:bg-chart-2 rounded-xl" />
+        }>
+        <Plus /> Create New Order
+      </DialogTrigger>
+
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>Create New Order</DialogTitle>
+          <DialogDescription>
+            Create an order for the inventory.
+          </DialogDescription>
+        </DialogHeader>
+        <AddOrderForm onSuccess={() => setOpen(false)} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function AddOrderForm({ onSuccess }: { onSuccess: () => void }) {
+  const [state, formAction, pending] = useActionState(
+    async (_prev: OrderState, formData: FormData) => {
+      const result = await addOrder(formData);
+      if (result.errors.form) toast.error(result.errors.form);
+      if (Object.keys(result.errors).length === 0) {
+        toast.success("Order created");
+        onSuccess();
+      }
+      return result;
+    },
+    { errors: {} },
+  );
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        startTransition(() => formAction(formData));
+      }}>
+      <FieldGroup>
+        {orderFields.map(({ label, ...input }) => (
           <Field key={input.name}>
             <Label htmlFor={input.name}>{label}</Label>
             <Input
