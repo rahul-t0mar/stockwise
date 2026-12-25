@@ -8,7 +8,7 @@ const InfoCard = ({
   changedInfo,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   changedInfo: string;
 }) => {
   return (

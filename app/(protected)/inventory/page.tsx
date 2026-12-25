@@ -2,6 +2,7 @@ import { AddNewItem } from "@/components/common/AddNew";
 import InfoCard from "@/components/common/InfoCard";
 import React from "react";
 import { InventoryList } from "./InventoryList";
+import { Suspense } from "react";
 
 const inventoryCardDetails = [
   { label: "Total Items", value: 1284, changedInfo: "Across 8 categories" },
@@ -14,7 +15,9 @@ const Inventory = () => {
     <section className="h-full w-full px-5 py-3 scroll-auto">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-primary text-2xl font-semibold px-5">Inventory</h1>
+          <h1 className="text-primary text-2xl font-semibold px-5">
+            Inventory
+          </h1>
           <p className="px-5 text-primary/70 text-sm">
             Track every product, quantity and stock value.
           </p>
@@ -35,7 +38,12 @@ const Inventory = () => {
       </div>
 
       <div className="lg:pl-5 mt-5">
-        <InventoryList />
+        <Suspense
+          fallback={
+            <p className="text-sm text-muted-foreground">Loading items...</p>
+          }>
+          <InventoryList />
+        </Suspense>
       </div>
     </section>
   );

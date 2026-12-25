@@ -2,6 +2,7 @@ import InfoCard from "@/components/common/InfoCard";
 import React from "react";
 import { AddNewOrder } from "@/components/common/AddNew";
 import { OrderList } from "./OrderList";
+import { Suspense } from "react";
 
 const orderDetails = [
   { label: "Awaiting Pick", value: 12, changedInfo: "4 due today" },
@@ -9,8 +10,7 @@ const orderDetails = [
   { label: "In Transit", value: 18, changedInfo: "On Schedule" },
 ];
 
-export default async function Orders({ searchParams }: PageProps<"/orders">) {
-  const page = Math.max(1, Math.trunc(Number((await searchParams).page)) || 1);
+export default function Orders({ searchParams }: PageProps<"/orders">) {
   return (
     <section className="h-full w-full px-5 py-3 scroll-auto">
       <div className="flex items-center justify-between">
@@ -36,8 +36,19 @@ export default async function Orders({ searchParams }: PageProps<"/orders">) {
       </div>
 
       <div className="lg:ml-5 mt-5">
-        <OrderList page={page} />
+         <Suspense fallback={<p className="text-sm text-muted-foreground">Loading orders...</p>}>
+        <OrdersContent searchParams={searchParams} />
+      </Suspense>
       </div>
     </section>
   );
+}
+
+async function OrdersContent({
+  searchParams,
+}: {
+  searchParams: PageProps<"/orders">["searchParams"];
+}) {
+  const page = Math.max(1, Math.trunc(Number((await searchParams).page)) || 1);
+  return <OrderList page={page} />;
 }
