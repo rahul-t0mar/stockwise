@@ -19,7 +19,7 @@ const Suppliers = ({ searchParams }: PageProps<"/suppliers">) => {
             Suppliers
           </h1>
           <p className="px-5 text-primary/70 text-sm">
-            Keep fulfillment moving from the purchase to delivery
+            Manage vendor relations and leads efficiently.
           </p>
         </div>
         <div>

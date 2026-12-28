@@ -70,7 +70,7 @@ export default function SignUpPage() {
     setLoading(true);
 
     try {
-      const res = await fetch("/api/auth", {
+      const res = await fetch(`/api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "same-origin",

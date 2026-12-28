@@ -2,7 +2,7 @@ import { InventoryTable, type Item } from "./InventoryTable";
 
 export async function getItems(): Promise<Item[] | null> {
   try {
-    const res = await fetch(`${process.env.API_URL}/inventory`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/inventory`, {
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
     });

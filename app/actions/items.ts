@@ -27,7 +27,7 @@ export async function addItem(formData: FormData): Promise<ItemState> {
   if (Object.keys(errors).length) return { errors };
 
   try {
-    const res = await fetch(`${process.env.API_URL}/inventory`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/inventory`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, type, rate, quantity }),
@@ -48,7 +48,7 @@ export async function addItem(formData: FormData): Promise<ItemState> {
 
 async function send(path: string, method: string, body?: object) {
   try {
-    const res = await fetch(`${process.env.API_URL}/inventory/${path}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/inventory/${path}`, {
       method,
       headers: { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,

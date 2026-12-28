@@ -1,7 +1,5 @@
 import { AddNewItem } from "@/components/common/AddNew";
 import InfoCard from "@/components/common/InfoCard";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import React from "react";
 
 const cardDetails = [

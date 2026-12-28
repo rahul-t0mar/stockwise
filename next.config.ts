@@ -15,12 +15,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async redirects() {
+  async rewrites() {
     return [
       {
-        source: "/",
-        destination: "/dashboard",
-        permanent: false,
+        source: "/api/:path*",
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/api/:path*`,
       },
     ];
   },

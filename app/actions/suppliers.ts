@@ -5,12 +5,12 @@ import { cookies } from "next/headers";
 
 export type SupplierState = {
   errors: { name?: string; item?: string; form?: string };
-  supplierId?: number; // set when the supplier was created
+  supplierId?: number;
 };
 
 async function api(path: string, init: RequestInit = {}) {
-  const token = (await cookies()).get("token")?.value; // use your cookie name
-  return fetch(`${process.env.API_URL}${path}`, {
+  const token = (await cookies()).get("token")?.value; 
+  return fetch(`${process.env.NEXT_PUBLIC_API_URL}/api${path}`, {
     ...init,
     cache: "no-store",
     signal: AbortSignal.timeout(10_000),

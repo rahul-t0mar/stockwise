@@ -21,13 +21,14 @@ type Supplier = {
 };
 
 async function api(path: string, init: RequestInit = {}) {
-  const token = (await cookies()).get("token")?.value; // use your cookie name
-  return fetch(`${process.env.API_URL}${path}`, {
+  const token = (await cookies()).get("token")?.value; 
+  return fetch(`${process.env.NEXT_PUBLIC_API_URL}/api${path}`, {
     ...init,
     cache: "no-store",
     signal: AbortSignal.timeout(10_000),
     headers: {
       "Content-Type": "application/json",
+      ...init.headers,
       ...(token && { Authorization: `Bearer ${token}` }),
     },
   });
@@ -62,7 +63,9 @@ export async function addOrder(formData: FormData): Promise<OrderState> {
   if (!supplierId || !itemId) {
     return (await getSupplierItems())
       ? { errors: { supplierItem: "Select an item and supplier." } }
-      : { errors: { form: "Cannot load data. Check the server and database." } };
+      : {
+          errors: { form: "Cannot load data. Check the server and database." },
+        };
   }
   if (!Number.isInteger(quantity) || quantity <= 0) {
     return { errors: { quantity: "Enter a whole number greater than 0." } };

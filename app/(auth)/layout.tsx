@@ -5,13 +5,13 @@ import { redirect } from "next/navigation";
 
 async function RedirectIfSignedIn() {
   const cookieStore = await cookies();
-  const sessionId = cookieStore.get("sessionId")?.value;
+  const sessionId = cookieStore.get("token")?.value;
 
   if (!sessionId) return null;
 
   let signedIn = false;
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/auth/me`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/me`, {
       headers: { Cookie: `sessionId=${sessionId}` },
       cache: "no-store",
     });
